@@ -1,6 +1,6 @@
 <div align="center">
 
-# 👋 YesHello.lol
+# YesHello.lol
 
 **The Gen Z Communication Power Move**
 
@@ -19,7 +19,7 @@
 
 A humorous website that explores the *"Yes Hello"* communication style popular among Gen Z - where starting a conversation with just "Hello" and making people wait is a playful power move in digital communication.
 
-## ✨ Features
+## Features
 
 | Feature | Description |
 |---------|-------------|
@@ -32,14 +32,14 @@ A humorous website that explores the *"Yes Hello"* communication style popular a
 | 🖼️ **Optimized Images** | WebP with PNG/JPG fallbacks for broad compatibility |
 | 📲 **PWA-Ready** | Installable as a progressive web app via manifest |
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **HTML5** - Semantic markup with structured data (JSON-LD)
 - **CSS3** - Custom properties, dark theme, modern animations
 - **Vanilla JavaScript** - Zero dependencies
 - **Azure Static Web Apps** - Hosting with security headers (CSP, HSTS)
 
-## 🚀 Getting Started
+## Getting Started
 
 ```bash
 # Clone the repository
@@ -56,7 +56,7 @@ Then:
 2. Scroll through the conversation examples
 3. Try toggling dark mode
 
-## 🧑‍💻 Development
+## Development
 
 | File | Purpose |
 |------|---------|
@@ -68,7 +68,7 @@ Then:
 | `scripts/static-server.mjs` | Local server that mirrors the Azure SWA config |
 | `scripts/generate-icons.mjs` | Regenerates the PWA icons |
 
-## 🧪 Testing
+## Testing
 
 This project uses [Playwright](https://playwright.dev/) for end-to-end testing.
 Tests run against the local working tree by default, so they validate the code
@@ -106,7 +106,7 @@ $env:BASE_URL="https://yeshello.lol"; npx playwright test
 The PWA icons are generated rather than hand-edited. After changing the mark,
 run `npm run icons` and commit the regenerated PNGs.
 
-## 🔄 CI/CD
+## CI/CD
 
 | Workflow | Trigger | Description |
 |----------|---------|-------------|
@@ -114,21 +114,11 @@ run `npm run icons` and commit the regenerated PNGs.
 | **Playwright** | Push & PRs to `main` | End-to-end tests with report artifacts |
 | **Deploy** | Push to `main` | Auto-deploy via Azure Static Web Apps |
 
-## 🤝 Contributing
-
-Contributions are welcome! Here's how:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to your branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
+## License
 
 Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.
 
-## 👤 Creator
+## Creator
 
 Created by **[Manaiakalani](https://github.com/Manaiakalani)** © 2025
 
