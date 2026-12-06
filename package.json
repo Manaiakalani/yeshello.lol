@@ -34,6 +34,9 @@
     "stylelint-config-standard": "^41.1.0"
   },
   "overrides": {
-    "nanoid": "3.3.18"
+    "nanoid": "3.3.18",
+    "glob": "14.0.7",
+    "minimatch@11": "11.0.10",
+    "minimatch@10": "11.0.10"
   }
 }
