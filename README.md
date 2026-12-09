@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon-192.png" alt="YesHello.lol logo" width="96" />
+
 # YesHello.lol
 
 **The Gen Z Communication Power Move**
