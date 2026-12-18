@@ -45,6 +45,12 @@
       }
     },
     {
+      "route": "/favicon.svg",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000, immutable"
+      }
+    },
+    {
       "route": "/apple-touch-icon.png",
       "headers": {
         "Cache-Control": "public, max-age=2592000, immutable"
