@@ -26,7 +26,7 @@ A humorous website that explores the *"Yes Hello"* communication style popular a
 | Feature | Description |
 |---------|-------------|
 | 💬 **Conversation Examples** | Interactive scroll-triggered typing animations showing good vs. bad hellos |
-| 📖 **Slang Glossary** | Comprehensive Gen Z dictionary hidden behind the 👀 emoji |
+| 📖 **Slang Glossary** | Searchable Gen Z dictionary; tap any highlighted term for a quick definition |
 | 🌙 **Dark Mode** | Automatic OS preference detection with manual toggle |
 | ♿ **Accessibility** | Keyboard navigation, reduced motion, focus trapping, ARIA labels |
 | 📱 **Responsive** | Mobile-first design that works across all screen sizes |
