@@ -27,9 +27,17 @@
 
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
+    document.documentElement.style.colorScheme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#121212' : '#f8f8f8');
+      meta.setAttribute('content', theme === 'dark' ? '#12100e' : '#f4efe6');
+    }
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      const next = theme === 'dark' ? 'light' : 'dark';
+      toggle.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+      const label = toggle.querySelector('.toggle-label');
+      if (label) label.textContent = theme === 'dark' ? 'Dark' : 'Light';
     }
   }
 
@@ -71,8 +79,13 @@
       secretEmoji: document.getElementById('secret-emoji'),
       slangFlyout: document.getElementById('slang-flyout'),
       closeFlyoutBtn: document.getElementById('close-flyout'),
+      flyoutSearch: document.getElementById('glossary-search'),
+      flyoutCount: document.getElementById('glossary-count'),
+      flyoutEmpty: document.getElementById('glossary-empty'),
+      glossaryItems: Array.from(document.querySelectorAll('#slang-flyout li')),
+      glossaryOpeners: document.querySelectorAll('[data-glossary-open]'),
       goodMessages: document.querySelectorAll('.good-hello .message'),
-      mainTitle: document.querySelector('.main-title'),
+      titleLive: document.querySelector('.title-live') || document.querySelector('.main-title'),
       toast: document.getElementById('toast'),
       themeToggle: document.getElementById('theme-toggle'),
       twitterBtn: document.querySelector('.share-btn.x-share'),
@@ -105,12 +118,12 @@
     }
 
     // Title animation
-    if (els.mainTitle) {
+    if (els.titleLive) {
       if (prefersReducedMotion) {
-        els.mainTitle.textContent = 'Yes, Hello! Bet!';
+        els.titleLive.textContent = 'Yes, Hello! Bet!';
       } else {
-        typeText(els.mainTitle, 'Yes, Hello! Bet!', 100, function () {
-          els.mainTitle.classList.add('typing-animation');
+        typeText(els.titleLive, 'Yes, Hello! Bet!', 65, function () {
+          els.titleLive.classList.add('typing-animation');
         });
       }
     }
@@ -141,8 +154,8 @@
         if (senderEl) p.append(senderEl.cloneNode(true), ' ');
         p.append(typedNode);
 
-        const delay = idx === 0 ? 200 : idx * 1200;
-        const charSpeed = idx === 0 ? 40 : 55;
+        const delay = idx === 0 ? 120 : 120 + idx * 750;
+        const charSpeed = idx === 0 ? 28 : 34;
 
         setTimeout(function () {
           let ci = 0;
@@ -263,6 +276,10 @@
       function highlight() {
         term.classList.add('term-highlight');
         setTimeout(function () { term.classList.remove('term-highlight'); }, 1000);
+        if (key && descriptions[key]) {
+          const label = (term.textContent || '').trim().replace(/[:!?]+$/, '');
+          showToast(label + ' — ' + descriptions[key], 3200);
+        }
       }
 
       term.addEventListener('click', function (e) { e.preventDefault(); highlight(); });
@@ -273,9 +290,34 @@
 
     // ── Flyout ────────────────────────────────────────────
     const backdrop = document.getElementById('flyout-backdrop');
+    let lastFocusedElement = null;
 
-    function openFlyout() {
-      if (!els.slangFlyout) return;
+    function filterGlossary() {
+      if (!els.flyoutSearch) return;
+      const query = els.flyoutSearch.value.trim().toLowerCase();
+      let visible = 0;
+      els.glossaryItems.forEach(function (item) {
+        const matches = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+        item.hidden = !matches;
+        if (matches) visible++;
+      });
+      if (els.flyoutCount) {
+        els.flyoutCount.textContent = query
+          ? visible + ' of ' + els.glossaryItems.length + ' terms'
+          : els.glossaryItems.length + ' terms';
+      }
+      if (els.flyoutEmpty) els.flyoutEmpty.hidden = visible > 0;
+    }
+
+    function resetGlossaryFilter() {
+      if (!els.flyoutSearch) return;
+      els.flyoutSearch.value = '';
+      filterGlossary();
+    }
+
+    function openFlyout(trigger) {
+      if (!els.slangFlyout || !els.slangFlyout.classList.contains('hidden')) return;
+      lastFocusedElement = trigger || document.activeElement;
       els.slangFlyout.classList.remove('hidden');
       els.slangFlyout.setAttribute('aria-hidden', 'false');
       if (backdrop) {
@@ -284,11 +326,15 @@
       }
       document.body.style.overflow = 'hidden';
       if (els.secretEmoji) els.secretEmoji.setAttribute('aria-expanded', 'true');
-      if (els.closeFlyoutBtn) els.closeFlyoutBtn.focus();
+      if (els.flyoutSearch) {
+        els.flyoutSearch.focus();
+      } else if (els.closeFlyoutBtn) {
+        els.closeFlyoutBtn.focus();
+      }
     }
 
     function closeFlyout() {
-      if (!els.slangFlyout) return;
+      if (!els.slangFlyout || els.slangFlyout.classList.contains('hidden')) return;
       els.slangFlyout.classList.add('hidden');
       els.slangFlyout.setAttribute('aria-hidden', 'true');
       if (backdrop) {
@@ -296,13 +342,18 @@
         backdrop.setAttribute('aria-hidden', 'true');
       }
       document.body.style.overflow = '';
+      resetGlossaryFilter();
       if (window.location.hash === '#slang-flyout' && window.history.replaceState) {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
-      if (els.secretEmoji) {
-        els.secretEmoji.setAttribute('aria-expanded', 'false');
-        els.secretEmoji.focus();
-      }
+      if (els.secretEmoji) els.secretEmoji.setAttribute('aria-expanded', 'false');
+      const restoreTarget = lastFocusedElement || els.secretEmoji;
+      if (restoreTarget && typeof restoreTarget.focus === 'function') restoreTarget.focus();
+      lastFocusedElement = null;
+    }
+
+    if (els.flyoutSearch) {
+      els.flyoutSearch.addEventListener('input', filterGlossary);
     }
 
     // Focus trap - keep Tab/Shift+Tab inside the flyout when open
@@ -332,11 +383,15 @@
     }
 
     if (els.secretEmoji) {
-      els.secretEmoji.addEventListener('click', openFlyout);
+      els.secretEmoji.addEventListener('click', function () { openFlyout(els.secretEmoji); });
       els.secretEmoji.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFlyout(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFlyout(els.secretEmoji); }
       });
     }
+
+    els.glossaryOpeners.forEach(function (opener) {
+      opener.addEventListener('click', function () { openFlyout(opener); });
+    });
 
     if (els.closeFlyoutBtn) {
       els.closeFlyoutBtn.addEventListener('click', closeFlyout);
@@ -355,7 +410,7 @@
 
     // Support the manifest shortcut (and deep links) to /#slang-flyout
     function syncFlyoutWithHash() {
-      if (window.location.hash === '#slang-flyout') openFlyout();
+      if (window.location.hash === '#slang-flyout') openFlyout(els.secretEmoji);
     }
     window.addEventListener('hashchange', syncFlyoutWithHash);
     syncFlyoutWithHash();

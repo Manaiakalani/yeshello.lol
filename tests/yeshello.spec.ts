@@ -538,6 +538,25 @@ test.describe('YesHello.lol - Slang Glossary', () => {
     const flyout = page.locator('[data-testid="glossary-flyout"], #slang-flyout');
     await expect(flyout.first()).toHaveAttribute('aria-hidden', 'false');
   });
+
+  test('should filter terms, show an empty state, and reset on close', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('[data-glossary-open]').click();
+
+    const search = page.locator('#glossary-search');
+    await expect(search).toBeFocused();
+    await search.fill('rizz');
+    await expect(page.locator('#slang-flyout li:visible')).toHaveCount(1);
+    await expect(page.locator('#glossary-count')).toHaveText('1 of 27 terms');
+
+    await search.fill('zzzznotfound');
+    await expect(page.locator('#glossary-empty')).toBeVisible();
+
+    await page.locator('#close-flyout').click();
+    await page.locator('[data-glossary-open]').click();
+    await expect(search).toHaveValue('');
+    await expect(page.locator('#glossary-count')).toHaveText('27 terms');
+  });
 });
 
 test.describe('YesHello.lol - Slang Terms', () => {
@@ -558,6 +577,13 @@ test.describe('YesHello.lol - Slang Terms', () => {
 
     await term.click();
     await expect(term).toHaveClass(/term-highlight/);
+  });
+
+  test('clicking a term surfaces its definition in the live region', async ({ page }) => {
+    await page.goto('/');
+
+    await page.locator('.hero .term[data-term="no-cap"]').click();
+    await expect(page.locator('#toast')).toContainText(/Not lying/i);
   });
 });
 

@@ -7,7 +7,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="color-scheme" content="light dark" />
 
-    <meta name="theme-color" content="#f8f8f8" />
+    <meta name="theme-color" content="#f4efe6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://analytics.manaiakalani.info" />
@@ -16,8 +16,8 @@
     <link rel="icon" href="/favicon.ico?v=d09cbc76" sizes="32x32" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👋</text></svg>" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=bca52a22" />
-    <link rel="manifest" href="/manifest.json?v=b3770690" />
-    <link rel="stylesheet" href="style.css?v=dc001726" />
+    <link rel="manifest" href="/manifest.json?v=a36e0c0a" />
+    <link rel="stylesheet" href="style.css?v=e9c459d8" />
 
     <!-- 🧠 SEO / social (no cap: metadata is rizz for search bots) -->
     <meta
@@ -57,7 +57,7 @@
          blocks inline event handlers and would leave this sheet at media="print"
          forever. &display=swap already prevents invisible text while loading. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Poppins:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -104,13 +104,6 @@
     <!-- Skip link for accessibility -->
     <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- Theme toggle -->
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" type="button" data-testid="theme-toggle">
-      <span class="icon-sun" aria-hidden="true">☀️</span>
-      <span class="icon-moon" aria-hidden="true">🌙</span>
-      <span class="toggle-label" aria-hidden="true">vibe</span>
-    </button>
-
     <!--
       (If you found this: you’re the main character) 👀
 
@@ -124,6 +117,27 @@
         (then vanish for emotional damage) 😌
     -->
 
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="#main-content" aria-label="YesHello.lol - back to content">
+          <span class="brand-mark" aria-hidden="true">👋</span>
+          <span class="brand-name">yeshello<span class="brand-dot">.lol</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label="Page sections">
+          <a href="#method">The method</a>
+          <a href="#examples">Examples</a>
+          <a href="#share">Share</a>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark theme" type="button" data-testid="theme-toggle">
+          <span class="icon-sun" aria-hidden="true">☀️</span>
+          <span class="icon-moon" aria-hidden="true">🌙</span>
+          <span class="toggle-label" aria-hidden="true">Light</span>
+        </button>
+      </div>
+    </header>
+
     <!-- Flyout backdrop overlay -->
     <div id="flyout-backdrop" class="flyout-backdrop hidden" aria-hidden="true"></div>
 
@@ -136,282 +150,410 @@
         aria-hidden="true"
         aria-modal="true"
         aria-labelledby="flyout-title"
+        aria-describedby="flyout-hint"
         data-testid="glossary-flyout"
       >
-        <h2 id="flyout-title" class="flyout-title">Gen Z Slang Glossary</h2>
+        <div class="flyout-header">
+          <div>
+            <p class="eyebrow">Translation layer</p>
+            <h2 id="flyout-title" class="flyout-title">Gen Z Slang Glossary</h2>
+          </div>
+          <button id="close-flyout" type="button" aria-label="Close slang glossary" data-testid="glossary-close">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
 
-        <ul>
-          <li><span class="term" data-term="filler">Okay, so like:</span> Classic filler phrase.</li>
-          <li><span class="term" data-term="periodt">Period.:</span> End of discussion.</li>
-          <li><span class="term" data-term="no-cap">No cap:</span> Honestly, truly.</li>
-          <li><span class="term" data-term="tea">That's the tea:</span> That's the truth/gossip.</li>
-          <li><span class="term" data-term="giving">It's giving power move:</span> Exudes confidence and control.</li>
-          <li><span class="term" data-term="lowkey">Low-key:</span> Subtle, understated.</li>
-          <li><span class="term" data-term="fr">Fr:</span> For real.</li>
-          <li><span class="term" data-term="mad">Make 'em big mad!:</span> Make them very angry.</li>
-          <li><span class="term" data-term="why">Why tho?:</span> Rhetorical question of disbelief.</li>
-          <li><span class="term" data-term="silence">Let the silence be loud:</span> Silence is significant.</li>
-          <li><span class="term" data-term="deadass">Deadass:</span> Seriously.</li>
-          <li><span class="term" data-term="uup">U up?:</span> Are you awake?</li>
-          <li><span class="term" data-term="bruh">Bruh?:</span> Expression of disbelief.</li>
-          <li><span class="term" data-term="yikes">Big Yikes:</span> Something is very bad/embarrassing.</li>
-          <li><span class="term" data-term="cringe">Cringe!:</span> Awkward or embarrassing.</li>
-          <li><span class="term" data-term="nobody">Nobody asked!:</span> Unsolicited information.</li>
-          <li><span class="term" data-term="bestie">Bestie!:</span> Close friend.</li>
-          <li><span class="term" data-term="squad">Squad:</span> Close group of friends.</li>
-          <li><span class="term" data-term="sus">Sus:</span> Suspicious.</li>
-          <li><span class="term" data-term="mood">It's a mood:</span> Relatable or captures a feeling.</li>
-          <li><span class="term" data-term="og">OG:</span> Original gangster (original/authentic).</li>
-          <li><span class="term" data-term="iconic">Iconic:</span> Impressive or memorable.</li>
-          <li><span class="term" data-term="bet">Bet:</span> Agreement or confirmation.</li>
-          <li><span class="term" data-term="slay">Slay:</span> To do something exceptionally well.</li>
-          <li><span class="term" data-term="rizz">Rizz:</span> Charm or ability to attract someone.</li>
-          <li><span class="term" data-term="bussin">Bussin:</span> Really good or amazing.</li>
-          <li><span class="term" data-term="main-character">Main character energy:</span> Acting like you're the protagonist.</li>
+        <p id="flyout-hint" class="flyout-hint">
+          Tap any highlighted word on the page for a quick translation.
+        </p>
+
+        <div class="glossary-tools">
+          <label class="visually-hidden" for="glossary-search">Search the glossary</label>
+          <input
+            id="glossary-search"
+            class="glossary-search"
+            type="search"
+            placeholder="Search the slang…"
+            autocomplete="off"
+            data-testid="glossary-search"
+          />
+          <p id="glossary-count" class="glossary-count" aria-live="polite">27 terms</p>
+        </div>
+
+        <ul id="glossary-list">
+          <li><span class="term" data-term="filler">Okay, so like:</span> <span class="glossary-def">Classic filler phrase.</span></li>
+          <li><span class="term" data-term="periodt">Period.:</span> <span class="glossary-def">End of discussion.</span></li>
+          <li><span class="term" data-term="no-cap">No cap:</span> <span class="glossary-def">Honestly, truly.</span></li>
+          <li><span class="term" data-term="tea">That's the tea:</span> <span class="glossary-def">That's the truth or gossip.</span></li>
+          <li><span class="term" data-term="giving">It's giving power move:</span> <span class="glossary-def">Exudes confidence and control.</span></li>
+          <li><span class="term" data-term="lowkey">Low-key:</span> <span class="glossary-def">Subtle, understated.</span></li>
+          <li><span class="term" data-term="fr">Fr:</span> <span class="glossary-def">For real.</span></li>
+          <li><span class="term" data-term="mad">Make 'em big mad!:</span> <span class="glossary-def">Make them very angry.</span></li>
+          <li><span class="term" data-term="why">Why tho?:</span> <span class="glossary-def">Rhetorical question of disbelief.</span></li>
+          <li><span class="term" data-term="silence">Let the silence be loud:</span> <span class="glossary-def">Silence is significant.</span></li>
+          <li><span class="term" data-term="deadass">Deadass:</span> <span class="glossary-def">Seriously.</span></li>
+          <li><span class="term" data-term="uup">U up?:</span> <span class="glossary-def">Are you awake?</span></li>
+          <li><span class="term" data-term="bruh">Bruh?:</span> <span class="glossary-def">Expression of disbelief.</span></li>
+          <li><span class="term" data-term="yikes">Big Yikes:</span> <span class="glossary-def">Something is very bad or embarrassing.</span></li>
+          <li><span class="term" data-term="cringe">Cringe!:</span> <span class="glossary-def">Awkward or embarrassing.</span></li>
+          <li><span class="term" data-term="nobody">Nobody asked!:</span> <span class="glossary-def">Unsolicited information.</span></li>
+          <li><span class="term" data-term="bestie">Bestie!:</span> <span class="glossary-def">Close friend.</span></li>
+          <li><span class="term" data-term="squad">Squad:</span> <span class="glossary-def">Close group of friends.</span></li>
+          <li><span class="term" data-term="sus">Sus:</span> <span class="glossary-def">Suspicious.</span></li>
+          <li><span class="term" data-term="mood">It's a mood:</span> <span class="glossary-def">Relatable or captures a feeling.</span></li>
+          <li><span class="term" data-term="og">OG:</span> <span class="glossary-def">Original gangster (original or authentic).</span></li>
+          <li><span class="term" data-term="iconic">Iconic:</span> <span class="glossary-def">Impressive or memorable.</span></li>
+          <li><span class="term" data-term="bet">Bet:</span> <span class="glossary-def">Agreement or confirmation.</span></li>
+          <li><span class="term" data-term="slay">Slay:</span> <span class="glossary-def">To do something exceptionally well.</span></li>
+          <li><span class="term" data-term="rizz">Rizz:</span> <span class="glossary-def">Charm or ability to attract someone.</span></li>
+          <li><span class="term" data-term="bussin">Bussin:</span> <span class="glossary-def">Really good or amazing.</span></li>
+          <li><span class="term" data-term="main-character">Main character energy:</span> <span class="glossary-def">Acting like you're the protagonist.</span></li>
         </ul>
 
-        <button id="close-flyout" aria-label="Close slang glossary" data-testid="glossary-close">Close</button>
+        <p id="glossary-empty" class="glossary-empty" hidden>No slang matches that. Try “rizz” or “bet”.</p>
       </div>
 
-      <header>
-        <!-- Title gets typed by JS; fallback text for no-JS and SEO -->
-        <h1 class="main-title">Yes, Hello! Bet!</h1>
-      </header>
-
       <main id="main-content" tabindex="-1">
-        <!-- 😌 Intro (setting the vibe) -->
-        <section class="intro">
-          <h2 class="section-title">The Gen Z Communication Power Move</h2>
+        <!-- 😌 Hero (setting the vibe) -->
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true">✦</span> The Gen Z communication power move</p>
 
-          <p class="intro-text">
-            Okay, so like, in this digital world, there's a new rule, and it's a
-            total vibe: <strong>Just say "Hello"</strong> and wait.
-            <span class="term" data-term="periodt">Periodt.</span>
-          </p>
+            <h1 class="main-title" id="page-title" aria-label="Yes, Hello! Bet!">
+              <span class="title-ghost" aria-hidden="true">Yes, Hello! Bet!</span>
+              <span class="title-live" aria-hidden="true">Yes, Hello! Bet!</span>
+            </h1>
 
-          <p class="intro-text">
-            <span class="term" data-term="no-cap">No cap</span>, you don't need a
-            whole essay or some deep explanation. Just "Hello." That's the
-            <span class="term" data-term="tea">tea</span>.
-            <span
-              id="secret-emoji"
-              tabindex="0"
-              role="button"
-              aria-label="Click to see Gen Z slang glossary"
-              aria-controls="slang-flyout"
-              aria-expanded="false"
-              aria-haspopup="dialog"
-              data-testid="glossary-trigger"
-              >👀</span
-            >
-          </p>
+            <p class="hero-lede">
+              Just say <strong>“Hello.”</strong> Then vanish. No essay, no
+              over-explaining: let them spiral while you keep
+              <span class="term" data-term="main-character">main-character</span>
+              calm.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#examples">See the receipts <span aria-hidden="true">↓</span></a>
+              <button class="btn btn-secondary glossary-open" type="button" data-glossary-open>
+                Peep the glossary <span aria-hidden="true">👀</span>
+              </button>
+            </div>
+
+            <p class="hero-note">
+              New here? <span class="term" data-term="periodt">Periodt.</span>
+              <span class="term" data-term="no-cap">No cap</span>, you don't need a
+              whole essay. That's the <span class="term" data-term="tea">tea</span>.
+              <span
+                id="secret-emoji"
+                tabindex="0"
+                role="button"
+                aria-label="Open Gen Z slang glossary"
+                aria-controls="slang-flyout"
+                aria-expanded="false"
+                aria-haspopup="dialog"
+                data-testid="glossary-trigger"
+                >👀</span
+              >
+            </p>
+
+            <ul class="hero-chips" aria-label="The method in three words">
+              <li>One word</li>
+              <li>Zero context</li>
+              <li>Maximum aura</li>
+            </ul>
+          </div>
+
+          <figure class="hero-art">
+            <span class="sticker sticker-top" aria-hidden="true">certified mood</span>
+            <div class="hero-art-frame">
+              <picture>
+                <source srcset="images/ThisIsDoge.webp?v=40eed9f1" type="image/webp" />
+                <img
+                  src="images/ThisIsDoge.png?v=e5919533"
+                  alt="Doge meme character illustrating the Yes Hello power move: just Hello and nothing else"
+                  class="featured-image"
+                  loading="eager"
+                  fetchpriority="high"
+                  width="1736"
+                  height="1412"
+                />
+              </picture>
+            </div>
+            <figcaption>Exhibit A: the entire message.</figcaption>
+            <span class="sticker sticker-bottom" aria-hidden="true">no cap ✦</span>
+          </figure>
         </section>
 
         <!-- 🧠 The method (this is the plot) -->
-        <section class="method">
-          <h2 class="section-title">
-            The "Yes Hello" Method:
-            <span class="term" data-term="giving">It's Giving Power Move</span>
-          </h2>
+        <section id="method" class="panel method" aria-labelledby="method-title">
+          <div class="section-heading">
+            <p class="eyebrow">The plot</p>
+            <h2 class="section-title" id="method-title">
+              The “Yes Hello” Method:
+              <span class="term" data-term="giving">It's Giving Power Move</span>
+            </h2>
+            <p class="body-text">
+              This is the art of starting a convo with a simple greeting and then...
+              silence. Let them be confused. Let them spiral. Let them overthink,
+              lol. It's a <span class="term" data-term="lowkey">low-key</span> power
+              play, a playful “f-you” to, like, proper etiquette.
+              <span class="term" data-term="fr">Fr</span>, make 'em
+              <span class="term" data-term="mad">big mad!</span>
+            </p>
+          </div>
 
-          <p class="body-text">
-            This is the art of starting a convo with a simple greeting and then...
-            silence. Let them be confused. Let them spiral. Let them overthink,
-            lol. It's a <span class="term" data-term="lowkey">low-key</span> power
-            play, a playful "f-you" to, like, proper etiquette.
-            <span class="term" data-term="fr">Fr</span>, make 'em
-            <span class="term" data-term="mad">big mad!</span>
-          </p>
-
-          <p class="body-text">
-            <span class="term" data-term="why">Why tho?</span> Because sometimes,
-            the best way to get a reaction is to give them nothing.
-            <span class="term" data-term="silence">Let the silence be loud.</span>
-            <span class="term" data-term="deadass">Deadass.</span>
-          </p>
-
-          <picture>
-            <source srcset="images/ThisIsDoge.webp?v=40eed9f1" type="image/webp" />
-            <img
-              src="images/ThisIsDoge.png?v=e5919533"
-              alt="Doge meme character saying just 'Hello' and nothing else"
-              class="featured-image"
-              loading="eager"
-              fetchpriority="high"
-              width="1736"
-              height="1412"
-            />
-          </picture>
+          <ol class="steps">
+            <li class="step-card">
+              <span class="step-number">01</span>
+              <h3>Say “Hello.”</h3>
+              <p>One word. No backstory, no “quick question,” no paragraph.</p>
+            </li>
+            <li class="step-card">
+              <span class="step-number">02</span>
+              <h3>Go quiet.</h3>
+              <p>
+                Let the typing dots do the emotional damage.
+                <span class="term" data-term="silence">Let the silence be loud.</span>
+              </p>
+            </li>
+            <li class="step-card">
+              <span class="step-number">03</span>
+              <h3>Let them spiral.</h3>
+              <p>
+                <span class="term" data-term="why">Why tho?</span> Because sometimes
+                the best way to get a reaction is to give them nothing.
+                <span class="term" data-term="deadass">Deadass.</span>
+              </p>
+            </li>
+          </ol>
         </section>
 
         <!-- 💬 Examples (good = chaos, bad = effort… yikes) -->
-        <section class="examples">
-          <h2 class="section-title">
-            Examples of a "Good" Hello (aka the Right Way)
-          </h2>
-
-          <div
-            class="conversation good-hello"
-            role="region"
-            aria-label="Example of good hello messages"
-          >
-            <div class="message">
-              <picture>
-                <source srcset="images/Doge.webp?v=dc207b90" type="image/webp" />
-                <img
-                  src="images/Doge.jpg?v=49fee696"
-                  alt="Doge meme character avatar"
-                  class="avatar"
-                  loading="lazy"
-                  decoding="async"
-                  width="40"
-                  height="40"
-                />
-              </picture>
-              <p class="good-hello-message"><span class="sender">You:</span> Hello</p>
-            </div>
-
-            <div class="message">
-              <picture>
-                <source srcset="images/Cate.webp?v=963cd6eb" type="image/webp" />
-                <img
-                  src="images/Cate.jpg?v=a7a73458"
-                  alt="Cat meme character avatar"
-                  class="avatar"
-                  loading="lazy"
-                  decoding="async"
-                  width="40"
-                  height="40"
-                />
-              </picture>
-              <p class="good-hello-message">
-                <span class="sender">Them:</span> Hello? You there?
-                <span class="term" data-term="uup">U up?</span>
-              </p>
-            </div>
-
-            <div class="message">
-              <picture>
-                <source srcset="images/Cate.webp?v=963cd6eb" type="image/webp" />
-                <img
-                  src="images/Cate.jpg?v=a7a73458"
-                  alt="Cat meme character avatar"
-                  class="avatar"
-                  loading="lazy"
-                  decoding="async"
-                  width="40"
-                  height="40"
-                />
-              </picture>
-              <p class="good-hello-message">
-                <span class="sender">Them:</span> What do you need? I'm kinda
-                busy rn.
-              </p>
-            </div>
-
-            <div class="message">
-              <picture>
-                <source srcset="images/Cate.webp?v=963cd6eb" type="image/webp" />
-                <img
-                  src="images/Cate.jpg?v=a7a73458"
-                  alt="Cat meme character avatar"
-                  class="avatar"
-                  loading="lazy"
-                  decoding="async"
-                  width="40"
-                  height="40"
-                />
-              </picture>
-              <p class="good-hello-message">
-                <span class="sender">Them:</span> ???
-                <span class="term" data-term="bruh">Bruh?</span>
-              </p>
-            </div>
+        <section id="examples" class="panel examples" aria-labelledby="examples-title">
+          <div class="section-heading">
+            <p class="eyebrow">The receipts</p>
+            <h2 class="section-title" id="examples-title">Same energy, very different results</h2>
+            <p class="body-text">
+              One sends a chill one-word hello. The other sends a whole work
+              email. Study the contrast.
+            </p>
           </div>
 
-          <h2 class="section-title">Examples of a "Bad" Hello (Big Yikes)</h2>
+          <div class="examples-grid">
+            <article class="chat-card chat-card-good" aria-labelledby="good-title">
+              <div class="chat-header">
+                <div class="chat-id">
+                  <span class="chat-status-dot" aria-hidden="true"></span>
+                  <h3 class="section-title chat-title" id="good-title">The “Good” Hello</h3>
+                </div>
+                <span class="chat-badge chat-badge-good">the right way</span>
+              </div>
 
-          <div
-            class="conversation bad-hello"
-            role="region"
-            aria-label="Example of bad hello messages"
-          >
-            <div class="message">
-              <picture>
-                <source srcset="images/Doge.webp?v=dc207b90" type="image/webp" />
-                <img
-                  src="images/Doge.jpg?v=49fee696"
-                  alt="Doge meme character avatar"
-                  class="avatar"
-                  loading="lazy"
-                  decoding="async"
-                  width="40"
-                  height="40"
-                />
-              </picture>
-              <p class="bad-hello-message">
-                <span class="sender">You:</span> Hey, I have a question about
-                project X. Are you available to discuss the timeline and
-                deliverables? I'm particularly concerned about the integration
-                with system Y. I've run into a few roadblocks and would love your
-                input.
-                <span class="tag bad-hello-tag"
-                  ><span class="term" data-term="cringe">Cringe!</span></span
-                >
-              </p>
-            </div>
+              <div
+                class="conversation good-hello"
+                role="region"
+                aria-label="Example of good hello messages"
+              >
+                <div class="message">
+                  <picture>
+                    <source srcset="images/Doge.webp?v=dc207b90" type="image/webp" />
+                    <img
+                      src="images/Doge.jpg?v=49fee696"
+                      alt="Doge meme character avatar"
+                      class="avatar"
+                      loading="lazy"
+                      decoding="async"
+                      width="40"
+                      height="40"
+                    />
+                  </picture>
+                  <div class="message-body">
+                    <p class="good-hello-message"><span class="sender">You:</span> Hello</p>
+                    <span class="message-meta">now · sent</span>
+                  </div>
+                </div>
 
-            <div class="message">
-              <picture>
-                <source srcset="images/Doge.webp?v=dc207b90" type="image/webp" />
-                <img
-                  src="images/Doge.jpg?v=49fee696"
-                  alt="Doge meme character avatar"
-                  class="avatar"
-                  loading="lazy"
-                  decoding="async"
-                  width="40"
-                  height="40"
-                />
-              </picture>
-              <p class="bad-hello-message">
-                <span class="sender">You:</span> Hey there, I hope you're having
-                a productive day! I wanted to quickly run something by you
-                regarding the upcoming marketing campaign. I have a draft of the
-                copy, and I'd love your feedback.
-                <span class="tag bad-hello-tag"
-                  ><span class="term" data-term="nobody">Nobody asked!</span></span
-                >
+                <div class="message">
+                  <picture>
+                    <source srcset="images/Cate.webp?v=963cd6eb" type="image/webp" />
+                    <img
+                      src="images/Cate.jpg?v=a7a73458"
+                      alt="Cat meme character avatar"
+                      class="avatar"
+                      loading="lazy"
+                      decoding="async"
+                      width="40"
+                      height="40"
+                    />
+                  </picture>
+                  <div class="message-body">
+                    <p class="good-hello-message">
+                      <span class="sender">Them:</span> Hello? You there?
+                      <span class="term" data-term="uup">U up?</span>
+                    </p>
+                    <span class="message-meta">1 min later</span>
+                  </div>
+                </div>
+
+                <div class="message">
+                  <picture>
+                    <source srcset="images/Cate.webp?v=963cd6eb" type="image/webp" />
+                    <img
+                      src="images/Cate.jpg?v=a7a73458"
+                      alt="Cat meme character avatar"
+                      class="avatar"
+                      loading="lazy"
+                      decoding="async"
+                      width="40"
+                      height="40"
+                    />
+                  </picture>
+                  <div class="message-body">
+                    <p class="good-hello-message">
+                      <span class="sender">Them:</span> What do you need? I'm kinda
+                      busy rn.
+                    </p>
+                    <span class="message-meta">2 min later</span>
+                  </div>
+                </div>
+
+                <div class="message">
+                  <picture>
+                    <source srcset="images/Cate.webp?v=963cd6eb" type="image/webp" />
+                    <img
+                      src="images/Cate.jpg?v=a7a73458"
+                      alt="Cat meme character avatar"
+                      class="avatar"
+                      loading="lazy"
+                      decoding="async"
+                      width="40"
+                      height="40"
+                    />
+                  </picture>
+                  <div class="message-body">
+                    <p class="good-hello-message">
+                      <span class="sender">Them:</span> ???
+                      <span class="term" data-term="bruh">Bruh?</span>
+                    </p>
+                    <span class="message-meta">4 min later</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="chat-footer">Outcome: they reply, you win.</p>
+            </article>
+
+            <article class="chat-card chat-card-bad" aria-labelledby="bad-title">
+              <div class="chat-header">
+                <div class="chat-id">
+                  <span class="chat-status-dot" aria-hidden="true"></span>
+                  <h3 class="section-title chat-title" id="bad-title">The “Bad” Hello</h3>
+                </div>
+                <span class="chat-badge chat-badge-bad">big yikes</span>
+              </div>
+
+              <div
+                class="conversation bad-hello"
+                role="region"
+                aria-label="Example of bad hello messages"
+              >
+                <div class="message">
+                  <picture>
+                    <source srcset="images/Doge.webp?v=dc207b90" type="image/webp" />
+                    <img
+                      src="images/Doge.jpg?v=49fee696"
+                      alt="Doge meme character avatar"
+                      class="avatar"
+                      loading="lazy"
+                      decoding="async"
+                      width="40"
+                      height="40"
+                    />
+                  </picture>
+                  <div class="message-body">
+                    <p class="bad-hello-message">
+                      <span class="sender">You:</span> Hey, I have a question about
+                      project X. Are you available to discuss the timeline and
+                      deliverables? I'm particularly concerned about the integration
+                      with system Y. I've run into a few roadblocks and would love your
+                      input.
+                      <span class="tag bad-hello-tag"
+                        ><span class="term" data-term="cringe">Cringe!</span></span
+                      >
+                    </p>
+                    <span class="message-meta">now · sent</span>
+                  </div>
+                </div>
+
+                <div class="message">
+                  <picture>
+                    <source srcset="images/Doge.webp?v=dc207b90" type="image/webp" />
+                    <img
+                      src="images/Doge.jpg?v=49fee696"
+                      alt="Doge meme character avatar"
+                      class="avatar"
+                      loading="lazy"
+                      decoding="async"
+                      width="40"
+                      height="40"
+                    />
+                  </picture>
+                  <div class="message-body">
+                    <p class="bad-hello-message">
+                      <span class="sender">You:</span> Hey there, I hope you're having
+                      a productive day! I wanted to quickly run something by you
+                      regarding the upcoming marketing campaign. I have a draft of the
+                      copy, and I'd love your feedback.
+                      <span class="tag bad-hello-tag"
+                        ><span class="term" data-term="nobody">Nobody asked!</span></span
+                      >
+                    </p>
+                    <span class="message-meta">3 business days later</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="chat-footer">
+                Outcome: they read it, feel tired, and reply eventually.
               </p>
-            </div>
+            </article>
           </div>
         </section>
 
         <!-- 📣 CTA (go forth and be chaotic neutral) -->
-        <section class="call-to-action">
-          <h2 class="section-title">
+        <section id="share" class="panel call-to-action" aria-labelledby="share-title">
+          <p class="eyebrow">Send it</p>
+          <h2 class="section-title" id="share-title">
             Spread the Word, <span class="term" data-term="bestie">Bestie!</span>
           </h2>
 
           <p class="body-text">
-            Go forth and embrace the "Yes Hello" way. Share this site with your
+            Go forth and embrace the “Yes Hello” way. Share this site with your
             <span class="term" data-term="squad">squad</span>, your coworkers (if
             they're not <span class="term" data-term="sus">sus</span>), and anyone
             who needs to learn how to communicate... or not. Make them wait. Make
-            them question everything. And most importantly, make them say "Hello"
+            them question everything. And most importantly, make them say “Hello”
             first when you finally decide to reply.
             <span class="term" data-term="mood">It's a mood.</span>
           </p>
 
           <div class="share-buttons">
-            <button class="share-btn x-share" aria-label="Share on X" data-testid="share-x">
-              Share on X
+            <button class="share-btn x-share" type="button" aria-label="Share on X" data-testid="share-x">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              <span>Share on X</span>
             </button>
-            <button class="share-btn copy" aria-label="Copy link to clipboard" data-testid="share-copy">
-              Copy Link
+            <button class="share-btn copy" type="button" aria-label="Copy link to clipboard" data-testid="share-copy">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+              </svg>
+              <span>Copy Link</span>
             </button>
-            <button class="share-btn native-share" aria-label="Share this page" hidden>
-              Share
+            <button class="share-btn native-share" type="button" aria-label="Share this page" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z" />
+              </svg>
+              <span>Share</span>
             </button>
           </div>
         </section>
@@ -426,7 +568,10 @@
           twist. 😉
         </p>
 
-        <p class="copyright">© <span id="copyright-year">2025</span> YesHello.lol - The cultural reset we needed.</p>
+        <div class="footer-bottom">
+          <p class="copyright">© <span id="copyright-year">2025</span> YesHello.lol - The cultural reset we needed.</p>
+          <a class="back-to-top" href="#main-content">Back to top ↑</a>
+        </div>
       </footer>
     </div>
 
@@ -434,6 +579,6 @@
     <div id="toast" class="toast hidden" aria-live="polite" role="status"></div>
 
     <!-- 🧩 Scripts (the secret sauce, fr) -->
-    <script src="script.js?v=6716596d"></script>
+    <script src="script.js?v=a7f27742"></script>
   </body>
 </html>
