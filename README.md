@@ -19,7 +19,9 @@
 
 ---
 
-A humorous website that explores the *"Yes Hello"* communication style popular among Gen Z - where starting a conversation with just "Hello" and making people wait is a playful power move in digital communication.
+**YesHello.lol is a free, single-page humor site that turns the Gen Z "just say Hello and make them wait" communication power move into an interactive demo, complete with a searchable slang glossary.** Explore it live at [yeshello.lol](https://yeshello.lol/).
+
+It is a static, zero-dependency site with Playwright tests, accessibility checks, PWA support, and a strict Content Security Policy. It is meant to be funny, not a real messaging guide.
 
 ## Features
 
@@ -48,25 +50,33 @@ A humorous website that explores the *"Yes Hello"* communication style popular a
 git clone https://github.com/Manaiakalani/yeshello.lol.git
 cd yeshello.lol
 
-# Open in your browser
+# Option 1: open the file directly
 open index.html   # macOS
 start index.html  # Windows
+
+# Option 2: serve it with the local Azure SWA-style server
+npm install
+npm start
+# → http://127.0.0.1:4280
 ```
 
 Then:
 1. Click the **👀** emoji to reveal the Gen Z slang glossary
 2. Scroll through the conversation examples
 3. Try toggling dark mode
+4. Try the share buttons or search the slang glossary for your new favorite word
 
 ## Development
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Page content and structure |
+| `index.html` | Page content, SEO/social metadata, and JSON-LD structured data |
 | `style.css` | All styling and themes |
 | `script.js` | Interactive functionality |
 | `staticwebapp.config.json` | Headers, caching, and routing |
-| `404.html` | Custom 404 error page |
+| `robots.txt` | Crawler rules and sitemap location |
+| `sitemap.xml` | Sitemap for `https://yeshello.lol/` |
+| `404.html` | Custom 404 error page (noindex) |
 | `scripts/static-server.mjs` | Local server that mirrors the Azure SWA config |
 | `scripts/generate-icons.mjs` | Regenerates the PWA icons |
 
@@ -115,6 +125,21 @@ run `npm run icons` and commit the regenerated PNGs.
 | **Lint** | PRs to `main` | HTMLHint, Stylelint, and ESLint checks |
 | **Playwright** | Push & PRs to `main` | End-to-end tests with report artifacts |
 | **Deploy** | Push to `main` | Auto-deploy via Azure Static Web Apps |
+
+## Contributing
+
+Issues and pull requests are welcome in [Manaiakalani/yeshello.lol](https://github.com/Manaiakalani/yeshello.lol/issues).
+
+1. Fork the repo and create a branch from `main`.
+2. Run `npm install`, then `npm run lint` and `npm test` before opening a PR.
+3. Keep the site dependency-free at runtime; new front-end code should be vanilla HTML, CSS, or JavaScript that satisfies the existing CSP.
+4. Run `npm run stamp` if you change `style.css`, `script.js`, or an icon so cache-busting hashes stay current.
+
+## SEO and sharing
+
+- Canonical URL, Open Graph, Twitter Card, and JSON-LD `WebSite`/`WebPage` metadata all point at `https://yeshello.lol/`.
+- `robots.txt` allows search engines, blocks AI-training and aggressive SEO crawlers, and references `sitemap.xml`.
+- `404.html` is marked `noindex`; `manifest.json` and the icon set make the page installable as a PWA.
 
 ## License
 
